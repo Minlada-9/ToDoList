@@ -1,0 +1,48 @@
+:root {
+  --ink: #1b2a4c;
+  --ink-soft: #4b5a7a;
+  --paper: #eef1f6;
+  --paper-line: #d3dcec;
+  --paper-margin: #c1443b;
+  --accent: #e0a93a;
+  --moss: #2f8f6f;
+  --moss-deep: #21634c;
+  --danger: #c1443b;
+  --shadow: rgba(27, 42, 76, 0.16);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dfe6f2 0%, #c9d4e6 100%);
+  font-family: "Sarabun", "Prompt", system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

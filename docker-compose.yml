@@ -1,0 +1,22 @@
+version: "3.8"
+
+# Optional: spins up a local MariaDB database for the Todo API using Docker.
+# If you already have MariaDB running via XAMPP, you don't need this file.
+# Run: docker compose up -d
+services:
+  db:
+    image: mariadb:11
+    container_name: todo_mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: todo_user
+      MYSQL_PASSWORD: todo_password
+      MYSQL_DATABASE: todo_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - todo_db_data:/var/lib/mysql
+
+volumes:
+  todo_db_data:

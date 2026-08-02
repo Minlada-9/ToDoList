@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Todo List API",
+    "description": "CRUD endpoints for the Todo List RESTful API server (AdonisJS 5).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3333/api" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List todos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/todos"
+      }
+    },
+    {
+      "name": "Get one todo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/todos/1"
+      }
+    },
+    {
+      "name": "Create todo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"ซื้อของเข้าบ้าน\"\n}"
+        },
+        "url": "{{baseUrl}}/todos"
+      }
+    },
+    {
+      "name": "Update todo",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"ซื้อของเข้าบ้าน (แก้ไข)\",\n  \"is_done\": true\n}"
+        },
+        "url": "{{baseUrl}}/todos/1"
+      }
+    },
+    {
+      "name": "Toggle done",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/todos/1/toggle"
+      }
+    },
+    {
+      "name": "Delete todo",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/todos/1"
+      }
+    }
+  ]
+}
